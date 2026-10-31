@@ -1,0 +1,121 @@
+{
+  "title": "The Viraat Gazette",
+  "motto": [
+    "All the Signal",
+    "That's Fit to Print"
+  ],
+  "firstEdition": "2026-10-31",
+  "timezone": "America/Los_Angeles",
+  "dateline": "San Francisco",
+  "weather": {
+    "place": "San Francisco",
+    "latitude": 37.7749,
+    "longitude": -122.4194
+  },
+  "churper": {
+    "site": "https://churper.viraat.dev"
+  },
+  "desk": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "fallbackModels": [
+      "anthropic/claude-haiku-5.5"
+    ],
+    "byline": "The World Desk",
+    "slots": [
+      {
+        "name": "lead",
+        "words": 320,
+        "headlineWords": 9
+      },
+      {
+        "name": "second",
+        "words": 160,
+        "headlineWords": 9
+      },
+      {
+        "name": "third",
+        "words": 270,
+        "headlineWords": 9
+      }
+    ],
+    "briefs": 14,
+    "beat": "Geopolitics: how power moves between states. Wars, ceasefires and the diplomacy around them; great-power rivalry (US, China, Russia, the EU, India, the Gulf); sanctions, tariffs, energy, shipping lanes and critical minerals as instruments of power; elections and coups that change a country's alignment; alliances forming, fraying or being tested; nuclear programmes; the Global South choosing sides or refusing to.",
+    "prefer": "The non-obvious story over the loudest one. Second-order effects: who quietly gains or loses when the headline thing happens. Stories outside the United States and Western Europe whenever the material supports them. Mechanisms over personalities: incentives, constraints, money, geography.",
+    "avoid": "US domestic campaign horse-race coverage unless it changes foreign policy. Celebrity, sport, crime and disasters with no international consequence. Pure op-ed opinion with no new fact behind it.",
+    "voice": "A sharp foreign correspondent explaining the world to a smart friend over breakfast. Concrete, specific, a little dry. Names, numbers, places. Explain what each side wants and what constrains them. No throat-clearing, no hedging boilerplate, no moralising."
+  },
+  "feeds": [
+    {
+      "name": "BBC World",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
+    },
+    {
+      "name": "Al Jazeera",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml"
+    },
+    {
+      "name": "Deutsche Welle",
+      "url": "https://rss.dw.com/rdf/rss-en-world"
+    },
+    {
+      "name": "France 24",
+      "url": "https://www.france24.com/en/rss"
+    },
+    {
+      "name": "The Guardian",
+      "url": "https://www.theguardian.com/world/rss"
+    },
+    {
+      "name": "NPR World",
+      "url": "https://feeds.npr.org/1004/rss.xml"
+    },
+    {
+      "name": "Foreign Policy",
+      "url": "https://foreignpolicy.com/feed/"
+    },
+    {
+      "name": "Foreign Affairs",
+      "url": "https://www.foreignaffairs.com/rss.xml"
+    },
+    {
+      "name": "The Diplomat",
+      "url": "https://thediplomat.com/feed/"
+    },
+    {
+      "name": "War on the Rocks",
+      "url": "https://warontherocks.com/feed/"
+    },
+    {
+      "name": "Responsible Statecraft",
+      "url": "https://responsiblestatecraft.org/feed/"
+    },
+    {
+      "name": "Middle East Eye",
+      "url": "https://www.middleeasteye.net/rss"
+    },
+    {
+      "name": "Meduza",
+      "url": "https://meduza.io/rss/en/all"
+    },
+    {
+      "name": "South China Morning Post",
+      "url": "https://www.scmp.com/rss/4/feed"
+    },
+    {
+      "name": "Asia Times",
+      "url": "https://asiatimes.com/feed/"
+    },
+    {
+      "name": "The Africa Report",
+      "url": "https://www.theafricareport.com/feed/"
+    },
+    {
+      "name": "Le Monde",
+      "url": "https://www.lemonde.fr/en/rss/une.xml"
+    },
+    {
+      "name": "Crisis Group",
+      "url": "https://www.crisisgroup.org/rss.xml"
+    }
+  ]
+}

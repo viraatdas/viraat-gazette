@@ -1,0 +1,20 @@
+{
+  "name": "viraat-gazette",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A two-page morning newspaper built from churper, printed at dawn.",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "render": "node src/build.mjs --render-only",
+    "test": "node --test src/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "hyphen": "^1.10.6",
+    "playwright": "1.56.1",
+    "qrcode": "1.5.4"
+  }
+}

@@ -1,0 +1,95 @@
+name: Morning edition
+
+on:
+  schedule:
+    # Two firings, both before the 7am print. Pacific is UTC-7 (PDT) or UTC-8
+    # (PST); the first slot lands at 5:15 / 4:15 and the second at 6:15 / 5:15.
+    # The second is a backup for a delayed or failed first run and exits early
+    # when the day's edition is already published.
+    - cron: "15 12 * * *"
+    - cron: "15 13 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Edition date, YYYY-MM-DD (default: today, Pacific)"
+        required: false
+        default: ""
+      force:
+        description: "Rebuild and replace an edition that is already published"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: morning-edition
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  edition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Which edition
+        id: edition
+        run: |
+          DATE="${{ inputs.date }}"
+          [ -n "$DATE" ] || DATE="$(TZ=America/Los_Angeles date +%F)"
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+          if gh release view "edition-$DATE" >/dev/null 2>&1 && [ "${{ inputs.force }}" != "true" ]; then
+            echo "Edition $DATE is already published."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.edition.outputs.skip != 'true'
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install
+        if: steps.edition.outputs.skip != 'true'
+        run: |
+          npm ci
+          npx playwright install --with-deps --only-shell chromium
+
+      - name: Fetch churper
+        if: steps.edition.outputs.skip != 'true'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: us-east-1
+        run: |
+          mkdir -p data
+          aws s3 cp s3://churper-tweets/categorized-tweets.json data/categorized-tweets.json --no-progress
+
+      - name: Build the paper
+        if: steps.edition.outputs.skip != 'true'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: node src/build.mjs --date "${{ steps.edition.outputs.date }}" --payload data/categorized-tweets.json
+
+      - name: Publish
+        if: steps.edition.outputs.skip != 'true'
+        run: |
+          DATE="${{ steps.edition.outputs.date }}"
+          TAG="edition-$DATE"
+          PDF="out/viraat-gazette-$DATE.pdf"
+          TITLE="The Viraat Gazette — $(date -d "$DATE" '+%A, %B %-d, %Y')"
+          HEADLINES="$(node -e '
+            const e = require("./out/edition-" + process.argv[1] + ".json");
+            console.log(e.desk.stories.map((s) => "- " + s.headline).join("\n"));
+          ' "$DATE")"
+          NOTES="$(printf '%s\n\nWorld Desk: %s\n\nPrint it: `%s`' "$HEADLINES" "$(node -p "require('./out/edition-$DATE.json').desk.mode")" "https://github.com/${{ github.repository }}/releases/download/$TAG/viraat-gazette-$DATE.pdf")"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$PDF" "out/edition-$DATE.json" --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
+          else
+            gh release create "$TAG" "$PDF" "out/edition-$DATE.json" --title "$TITLE" --notes "$NOTES" --latest
+          fi
