@@ -2,12 +2,12 @@ name: Morning edition
 
 on:
   schedule:
-    # Two firings, both before the 7am print. Pacific is UTC-7 (PDT) or UTC-8
-    # (PST); the first slot lands at 5:15 / 4:15 and the second at 6:15 / 5:15.
-    # The second is a backup for a delayed or failed first run and exits early
-    # when the day's edition is already published.
-    - cron: "15 12 * * *"
-    - cron: "15 13 * * *"
+    # GitHub starts scheduled runs late, usually by 7 to 10 hours and at times by
+    # more than 20, so no single time can be trusted to land before the 7am
+    # print. Ask every two hours instead: the first run to start after midnight
+    # Pacific builds the day's edition, and the rest exit early because it is
+    # already published.
+    - cron: "17 */2 * * *"
   workflow_dispatch:
     inputs:
       date:

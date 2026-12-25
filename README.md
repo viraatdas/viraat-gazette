@@ -7,7 +7,8 @@ before: the timeline, Hacker News, the city, money, culture, the pulse, the
 day's idea and its long reads.
 
 ```
-GitHub Action, 5:15am Pacific (backup run 6:15)
+GitHub Action, first run after midnight Pacific (asked for every 2 hours,
+               because GitHub starts scheduled runs hours late)
   └─ churper's payload from S3 (categorized-tweets.json)
   └─ World Desk (src/desk.mjs)
        · 18 publisher feeds (BBC, Al Jazeera, DW, FP, The Diplomat, War on
